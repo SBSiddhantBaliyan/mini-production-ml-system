@@ -1,0 +1,74 @@
+{
+  "split_sizes": {
+    "train": 4930,
+    "val": 1056,
+    "test": 1057
+  },
+  "churn_rate": {
+    "train": 0.2653144016227181,
+    "val": 0.26515151515151514,
+    "test": 0.26584673604541154
+  },
+  "baseline_dummy": {
+    "threshold": 0.5,
+    "pr_auc": 0.26515151515151514,
+    "roc_auc": 0.5,
+    "f1_churn": 0.0,
+    "f1_macro": 0.42358078602620086,
+    "recall_at_precision_0.60": 0.0,
+    "brier": 0.26515151515151514,
+    "accuracy": 0.7348484848484849,
+    "note": "Predicts 'No churn' for everyone; PR-AUC equals the churn base rate and accuracy (~73%) is misleading under imbalance."
+  },
+  "baseline_rule": {
+    "threshold": 0.07,
+    "pr_auc": 0.459134552423073,
+    "roc_auc": 0.7676270250368189,
+    "f1_churn": 0.5756541524459613,
+    "f1_macro": 0.6365699797104096,
+    "recall_at_precision_0.60": 0.0,
+    "brier": 0.1574832804059173,
+    "accuracy": 0.646780303030303,
+    "group_churn_rates_train": {
+      "month_to_month_short_tenure": 0.5141843971631206,
+      "month_to_month_long_tenure": 0.33539412673879443,
+      "contracted": 0.06693620844564241
+    }
+  },
+  "baseline_logreg": {
+    "threshold": 0.54,
+    "pr_auc": 0.6314464884588431,
+    "roc_auc": 0.8448660714285715,
+    "f1_churn": 0.6329113924050633,
+    "f1_macro": 0.723307944596536,
+    "recall_at_precision_0.60": 0.6428571428571429,
+    "brier": 0.17164840159404374,
+    "accuracy": 0.7528409090909091
+  },
+  "xgboost_uncalibrated": {
+    "threshold": 0.56,
+    "pr_auc": 0.6531027682078682,
+    "roc_auc": 0.8509687960235641,
+    "f1_churn": 0.6497764530551415,
+    "f1_macro": 0.7433476297197984,
+    "recall_at_precision_0.60": 0.65,
+    "brier": 0.1662933205382195,
+    "accuracy": 0.7774621212121212
+  },
+  "xgboost_primary": {
+    "threshold": 0.32,
+    "pr_auc": 0.6531027682078682,
+    "roc_auc": 0.8509687960235641,
+    "f1_churn": 0.6517189835575485,
+    "f1_macro": 0.7451249110441935,
+    "recall_at_precision_0.60": 0.65,
+    "brier": 0.13355914169725805,
+    "accuracy": 0.7793560606060606,
+    "scale_pos_weight": 2.7691131498470947,
+    "best_params": {
+      "max_depth": 4,
+      "learning_rate": 0.05,
+      "best_iteration": 37
+    }
+  }
+}

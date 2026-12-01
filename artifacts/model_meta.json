@@ -1,0 +1,145 @@
+{
+  "model_version": "xgboost-v1",
+  "model_type": "XGBClassifier + Platt calibration",
+  "feature_columns_numeric": [
+    "tenure",
+    "MonthlyCharges",
+    "TotalCharges"
+  ],
+  "feature_columns_categorical": [
+    "gender",
+    "SeniorCitizen",
+    "Partner",
+    "Dependents",
+    "PhoneService",
+    "MultipleLines",
+    "InternetService",
+    "OnlineSecurity",
+    "OnlineBackup",
+    "DeviceProtection",
+    "TechSupport",
+    "StreamingTV",
+    "StreamingMovies",
+    "Contract",
+    "PaperlessBilling",
+    "PaymentMethod"
+  ],
+  "decision_threshold": 0.32,
+  "baseline_logreg_threshold": 0.54,
+  "baseline_rule_threshold": 0.07,
+  "training_churn_rate": 0.2653144016227181,
+  "heuristic_rates": {
+    "month_to_month_short_tenure": 0.5141843971631206,
+    "month_to_month_long_tenure": 0.33539412673879443,
+    "contracted": 0.06693620844564241
+  },
+  "heuristic_groups": [
+    "month_to_month_short_tenure",
+    "month_to_month_long_tenure",
+    "contracted"
+  ],
+  "scale_pos_weight": 2.7691131498470947,
+  "best_params": {
+    "max_depth": 4,
+    "learning_rate": 0.05,
+    "best_iteration": 37
+  },
+  "numeric_ranges": {
+    "tenure": [
+      0.0,
+      72.0
+    ],
+    "MonthlyCharges": [
+      18.4,
+      118.75
+    ],
+    "TotalCharges": [
+      0.0,
+      8684.8
+    ]
+  },
+  "categories": {
+    "gender": [
+      "Female",
+      "Male"
+    ],
+    "SeniorCitizen": [
+      "0",
+      "1"
+    ],
+    "Partner": [
+      "No",
+      "Yes"
+    ],
+    "Dependents": [
+      "No",
+      "Yes"
+    ],
+    "PhoneService": [
+      "No",
+      "Yes"
+    ],
+    "MultipleLines": [
+      "No",
+      "No phone service",
+      "Yes"
+    ],
+    "InternetService": [
+      "DSL",
+      "Fiber optic",
+      "No"
+    ],
+    "OnlineSecurity": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "OnlineBackup": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "DeviceProtection": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "TechSupport": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "StreamingTV": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "StreamingMovies": [
+      "No",
+      "No internet service",
+      "Yes"
+    ],
+    "Contract": [
+      "Month-to-month",
+      "One year",
+      "Two year"
+    ],
+    "PaperlessBilling": [
+      "No",
+      "Yes"
+    ],
+    "PaymentMethod": [
+      "Bank transfer (automatic)",
+      "Credit card (automatic)",
+      "Electronic check",
+      "Mailed check"
+    ]
+  },
+  "trained_at_unix": 1796029335.4242203,
+  "dataset_sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91",
+  "versions": {
+    "python": "3.12.3",
+    "scikit_learn": "1.9.1",
+    "xgboost": "3.4.1"
+  }
+}

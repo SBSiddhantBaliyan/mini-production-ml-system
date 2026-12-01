@@ -1,0 +1,247 @@
+{
+  "policy": {
+    "psi_warn": 0.1,
+    "psi_alert": 0.25,
+    "ks_stat_warn": 0.1,
+    "ks_p_warn": 0.01,
+    "retrain_if": "score PSI alert OR >= 3 feature alerts OR an alert in 2 consecutive windows"
+  },
+  "scenarios": {
+    "heldout_test_vs_train (expected: stable)": {
+      "overall_status": "stable",
+      "retrain_recommended": false,
+      "n_rows_current": 1057,
+      "n_feature_alerts": 0,
+      "features": {
+        "tenure": {
+          "type": "numeric",
+          "psi": 0.0058,
+          "ks_stat": 0.0229,
+          "ks_pvalue": 0.739,
+          "status": "stable"
+        },
+        "MonthlyCharges": {
+          "type": "numeric",
+          "psi": 0.016,
+          "ks_stat": 0.0409,
+          "ks_pvalue": 0.106,
+          "status": "stable"
+        },
+        "TotalCharges": {
+          "type": "numeric",
+          "psi": 0.0176,
+          "ks_stat": 0.0247,
+          "ks_pvalue": 0.653,
+          "status": "stable"
+        },
+        "gender": {
+          "type": "categorical",
+          "psi": 0.0015,
+          "status": "stable"
+        },
+        "SeniorCitizen": {
+          "type": "categorical",
+          "psi": 0.0006,
+          "status": "stable"
+        },
+        "Partner": {
+          "type": "categorical",
+          "psi": 0.0001,
+          "status": "stable"
+        },
+        "Dependents": {
+          "type": "categorical",
+          "psi": 0.0009,
+          "status": "stable"
+        },
+        "PhoneService": {
+          "type": "categorical",
+          "psi": 0.0009,
+          "status": "stable"
+        },
+        "MultipleLines": {
+          "type": "categorical",
+          "psi": 0.0026,
+          "status": "stable"
+        },
+        "InternetService": {
+          "type": "categorical",
+          "psi": 0.0024,
+          "status": "stable"
+        },
+        "OnlineSecurity": {
+          "type": "categorical",
+          "psi": 0.0006,
+          "status": "stable"
+        },
+        "OnlineBackup": {
+          "type": "categorical",
+          "psi": 0.0009,
+          "status": "stable"
+        },
+        "DeviceProtection": {
+          "type": "categorical",
+          "psi": 0.0006,
+          "status": "stable"
+        },
+        "TechSupport": {
+          "type": "categorical",
+          "psi": 0.0043,
+          "status": "stable"
+        },
+        "StreamingTV": {
+          "type": "categorical",
+          "psi": 0.005,
+          "status": "stable"
+        },
+        "StreamingMovies": {
+          "type": "categorical",
+          "psi": 0.0053,
+          "status": "stable"
+        },
+        "Contract": {
+          "type": "categorical",
+          "psi": 0.0003,
+          "status": "stable"
+        },
+        "PaperlessBilling": {
+          "type": "categorical",
+          "psi": 0.0013,
+          "status": "stable"
+        },
+        "PaymentMethod": {
+          "type": "categorical",
+          "psi": 0.0002,
+          "status": "stable"
+        }
+      },
+      "score": {
+        "psi": 0.0063,
+        "ks_stat": 0.0241,
+        "mean_reference": 0.2561,
+        "mean_current": 0.2462,
+        "flag_rate_reference": 0.3383,
+        "flag_rate_current": 0.3226,
+        "status": "stable"
+      }
+    },
+    "synthetic_shift_vs_train (expected: alert)": {
+      "overall_status": "alert",
+      "retrain_recommended": true,
+      "n_rows_current": 1057,
+      "n_feature_alerts": 6,
+      "features": {
+        "tenure": {
+          "type": "numeric",
+          "psi": 3.17,
+          "ks_stat": 0.4939,
+          "ks_pvalue": 1.2e-194,
+          "status": "alert"
+        },
+        "MonthlyCharges": {
+          "type": "numeric",
+          "psi": 1.8333,
+          "ks_stat": 0.3175,
+          "ks_pvalue": 2.94e-78,
+          "status": "alert"
+        },
+        "TotalCharges": {
+          "type": "numeric",
+          "psi": 1.2276,
+          "ks_stat": 0.2234,
+          "ks_pvalue": 1.36e-38,
+          "status": "alert"
+        },
+        "gender": {
+          "type": "categorical",
+          "psi": 0.0015,
+          "status": "stable"
+        },
+        "SeniorCitizen": {
+          "type": "categorical",
+          "psi": 0.0006,
+          "status": "stable"
+        },
+        "Partner": {
+          "type": "categorical",
+          "psi": 0.0001,
+          "status": "stable"
+        },
+        "Dependents": {
+          "type": "categorical",
+          "psi": 0.0009,
+          "status": "stable"
+        },
+        "PhoneService": {
+          "type": "categorical",
+          "psi": 0.0009,
+          "status": "stable"
+        },
+        "MultipleLines": {
+          "type": "categorical",
+          "psi": 0.0026,
+          "status": "stable"
+        },
+        "InternetService": {
+          "type": "categorical",
+          "psi": 0.5468,
+          "status": "alert"
+        },
+        "OnlineSecurity": {
+          "type": "categorical",
+          "psi": 0.0006,
+          "status": "stable"
+        },
+        "OnlineBackup": {
+          "type": "categorical",
+          "psi": 0.0009,
+          "status": "stable"
+        },
+        "DeviceProtection": {
+          "type": "categorical",
+          "psi": 0.0006,
+          "status": "stable"
+        },
+        "TechSupport": {
+          "type": "categorical",
+          "psi": 0.0043,
+          "status": "stable"
+        },
+        "StreamingTV": {
+          "type": "categorical",
+          "psi": 0.005,
+          "status": "stable"
+        },
+        "StreamingMovies": {
+          "type": "categorical",
+          "psi": 0.0053,
+          "status": "stable"
+        },
+        "Contract": {
+          "type": "categorical",
+          "psi": 0.5138,
+          "status": "alert"
+        },
+        "PaperlessBilling": {
+          "type": "categorical",
+          "psi": 0.0013,
+          "status": "stable"
+        },
+        "PaymentMethod": {
+          "type": "categorical",
+          "psi": 0.6935,
+          "status": "alert"
+        }
+      },
+      "score": {
+        "psi": 0.9095,
+        "ks_stat": 0.3567,
+        "mean_reference": 0.2561,
+        "mean_current": 0.4424,
+        "flag_rate_reference": 0.3383,
+        "flag_rate_current": 0.6471,
+        "status": "alert"
+      }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "api": {
+    "sequential_client_roundtrip": {
+      "n": 1000,
+      "mean_ms": 17.79,
+      "p50_ms": 17.466,
+      "p95_ms": 22.873,
+      "p99_ms": 26.835,
+      "max_ms": 106.693
+    },
+    "sequential_server_side": {
+      "n": 1000,
+      "mean_ms": 16.024,
+      "p50_ms": 15.715,
+      "p95_ms": 20.75,
+      "p99_ms": 24.074,
+      "max_ms": 104.52
+    },
+    "concurrent": {
+      "n": 1200,
+      "mean_ms": 148.483,
+      "p50_ms": 143.983,
+      "p95_ms": 225.934,
+      "p99_ms": 282.582,
+      "max_ms": 326.634,
+      "threads": 8,
+      "requests_per_sec": 52.9
+    }
+  },
+  "batch": {
+    "in_process": {
+      "1000": {
+        "seconds": 0.054,
+        "records_per_sec": 18649.1
+      },
+      "10000": {
+        "seconds": 0.137,
+        "records_per_sec": 72739.2
+      },
+      "100000": {
+        "seconds": 1.059,
+        "records_per_sec": 94402.8
+      }
+    },
+    "cli_end_to_end_100k": {
+      "seconds": 3.393,
+      "records_per_sec": 29476.7,
+      "note": "includes process start-up, CSV read/write and artifact load"
+    }
+  },
+  "xgboost_single_row_threading": {
+    "n_jobs_-1": {
+      "n": 1500,
+      "mean_ms": 0.281,
+      "p50_ms": 0.239,
+      "p95_ms": 0.435,
+      "p99_ms": 0.677,
+      "max_ms": 13.535
+    },
+    "n_jobs_1": {
+      "n": 1500,
+      "mean_ms": 0.253,
+      "p50_ms": 0.222,
+      "p95_ms": 0.469,
+      "p99_ms": 0.584,
+      "max_ms": 1.496
+    }
+  },
+  "setup": {
+    "cpu_count": 1,
+    "warmup_requests": 50,
+    "sequential_requests": 1000,
+    "concurrent_clients": 8,
+    "requests_per_client": 150
+  }
+}

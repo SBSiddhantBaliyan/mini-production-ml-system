@@ -1,0 +1,247 @@
+{
+  "cases": [
+    {
+      "case": "valid_baseline",
+      "description": "valid payload",
+      "expected_status": 200,
+      "actual_status": 200,
+      "as_expected": true,
+      "churn_probability": 0.6628,
+      "fallback_used": false,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "case": "senior_as_string",
+      "description": "SeniorCitizen sent as '1'",
+      "expected_status": 200,
+      "actual_status": 200,
+      "as_expected": true,
+      "churn_probability": 0.6688,
+      "fallback_used": false,
+      "warnings": [],
+      "error": null
+    },
+    {
+      "case": "missing_total_charges",
+      "description": "TotalCharges omitted -> imputed",
+      "expected_status": 200,
+      "actual_status": 200,
+      "as_expected": true,
+      "churn_probability": 0.6318,
+      "fallback_used": false,
+      "warnings": [
+        "missing_or_invalid:TotalCharges"
+      ],
+      "error": null
+    },
+    {
+      "case": "null_total_charges",
+      "description": "TotalCharges null -> imputed",
+      "expected_status": 200,
+      "actual_status": 200,
+      "as_expected": true,
+      "churn_probability": 0.6318,
+      "fallback_used": false,
+      "warnings": [
+        "missing_or_invalid:TotalCharges"
+      ],
+      "error": null
+    },
+    {
+      "case": "blank_category",
+      "description": "Contract is empty string -> mode-imputed",
+      "expected_status": 200,
+      "actual_status": 200,
+      "as_expected": true,
+      "churn_probability": 0.6628,
+      "fallback_used": false,
+      "warnings": [
+        "missing_or_invalid:Contract"
+      ],
+      "error": null
+    },
+    {
+      "case": "unseen_category",
+      "description": "PaymentMethod='Crypto wallet' never seen in training",
+      "expected_status": 200,
+      "actual_status": 200,
+      "as_expected": true,
+      "churn_probability": 0.6341,
+      "fallback_used": false,
+      "warnings": [
+        "unseen_category:PaymentMethod=Crypto wallet"
+      ],
+      "error": null
+    },
+    {
+      "case": "extreme_tenure",
+      "description": "tenure=1000 months (train max ~72) -> clipped",
+      "expected_status": 200,
+      "actual_status": 200,
+      "as_expected": true,
+      "churn_probability": 0.4673,
+      "fallback_used": false,
+      "warnings": [
+        "out_of_range:tenure=1000->clipped"
+      ],
+      "error": null
+    },
+    {
+      "case": "extreme_charges",
+      "description": "MonthlyCharges=99999 -> clipped",
+      "expected_status": 200,
+      "actual_status": 200,
+      "as_expected": true,
+      "churn_probability": 0.6422,
+      "fallback_used": false,
+      "warnings": [
+        "out_of_range:MonthlyCharges=99999->clipped",
+        "out_of_range:TotalCharges=99999->clipped"
+      ],
+      "error": null
+    },
+    {
+      "case": "zero_tenure_new_customer",
+      "description": "tenure 0, charges 0",
+      "expected_status": 200,
+      "actual_status": 200,
+      "as_expected": true,
+      "churn_probability": 0.7424,
+      "fallback_used": false,
+      "warnings": [
+        "out_of_range:MonthlyCharges=0->clipped"
+      ],
+      "error": null
+    },
+    {
+      "case": "negative_tenure",
+      "description": "tenure=-5",
+      "expected_status": 422,
+      "actual_status": 422,
+      "as_expected": true,
+      "churn_probability": null,
+      "fallback_used": null,
+      "warnings": null,
+      "error": "[{'field': 'tenure', 'message': 'Input should be greater than or equal to 0', 'type': 'greater_than_equal'}]"
+    },
+    {
+      "case": "wrong_type",
+      "description": "tenure='abc'",
+      "expected_status": 422,
+      "actual_status": 422,
+      "as_expected": true,
+      "churn_probability": null,
+      "fallback_used": null,
+      "warnings": null,
+      "error": "[{'field': 'tenure', 'message': 'Input should be a valid number, unable to parse string as a number', 'type': 'float_parsing'}]"
+    },
+    {
+      "case": "senior_invalid",
+      "description": "SeniorCitizen=7",
+      "expected_status": 422,
+      "actual_status": 422,
+      "as_expected": true,
+      "churn_probability": null,
+      "fallback_used": null,
+      "warnings": null,
+      "error": "[{'field': 'SeniorCitizen', 'message': 'Value error, SeniorCitizen must be 0 or 1', 'type': 'value_error'}]"
+    },
+    {
+      "case": "missing_required_field",
+      "description": "Contract missing",
+      "expected_status": 422,
+      "actual_status": 422,
+      "as_expected": true,
+      "churn_probability": null,
+      "fallback_used": null,
+      "warnings": null,
+      "error": "[{'field': 'Contract', 'message': 'Field required', 'type': 'missing'}]"
+    },
+    {
+      "case": "unknown_extra_field",
+      "description": "extra field 'foo'",
+      "expected_status": 422,
+      "actual_status": 422,
+      "as_expected": true,
+      "churn_probability": null,
+      "fallback_used": null,
+      "warnings": null,
+      "error": "[{'field': 'foo', 'message': 'Extra inputs are not permitted', 'type': 'extra_forbidden'}]"
+    },
+    {
+      "case": "null_required_category",
+      "description": "gender=null",
+      "expected_status": 422,
+      "actual_status": 422,
+      "as_expected": true,
+      "churn_probability": null,
+      "fallback_used": null,
+      "warnings": null,
+      "error": "[{'field': 'gender', 'message': 'Input should be a valid string', 'type': 'string_type'}]"
+    },
+    {
+      "case": "infinite_value",
+      "description": "MonthlyCharges=Infinity",
+      "expected_status": 422,
+      "actual_status": 422,
+      "as_expected": true,
+      "churn_probability": null,
+      "fallback_used": null,
+      "warnings": null,
+      "error": "[{'field': 'MonthlyCharges', 'message': 'Input should be a finite number', 'type': 'finite_number'}]"
+    },
+    {
+      "case": "empty_object",
+      "description": "{}",
+      "expected_status": 422,
+      "actual_status": 422,
+      "as_expected": true,
+      "churn_probability": null,
+      "fallback_used": null,
+      "warnings": null,
+      "error": "[{'field': 'gender', 'message': 'Field required', 'type': 'missing'}, {'field': 'SeniorCitizen', 'message': 'Field required', 'type': 'missi"
+    }
+  ],
+  "all_as_expected": true,
+  "simulated_outage_model_not_loaded": {
+    "predict_status": 200,
+    "predict_body": {
+      "customerID": "EDGE-0000",
+      "churn_probability": 0.5142,
+      "churn_prediction": "Yes",
+      "decision_threshold": 0.32,
+      "model_version": "fallback-heuristic",
+      "fallback_used": true,
+      "warnings": [
+        "fallback_reason:model_not_loaded"
+      ]
+    },
+    "health_status": 503,
+    "health_body": {
+      "status": "degraded",
+      "model_loaded": false,
+      "model_version": null
+    }
+  },
+  "simulated_inference_exception": {
+    "predict_status": 200,
+    "predict_body": {
+      "customerID": "EDGE-0000",
+      "churn_probability": 0.5142,
+      "churn_prediction": "Yes",
+      "decision_threshold": 0.32,
+      "model_version": "fallback-heuristic",
+      "fallback_used": true,
+      "warnings": [
+        "fallback_reason:inference_error"
+      ]
+    }
+  },
+  "metrics_after": {
+    "predict_requests": 11,
+    "fallbacks": 2,
+    "unhandled_errors": 0,
+    "fallback_rate": 0.1818
+  }
+}
