@@ -1,6 +1,6 @@
 # Mini Production ML System — Telecom Customer Churn (Option A)
 
-BITS Pilani WILP · ML Model Engineering · Graded Assignment 1
+BITS Pilani Digital · ML Model Engineering · Graded Assignment 1
 **Student:** Siddhant Baliyan (2025EM1100164)
 **Repository:** https://github.com/SBSiddhantBaliyan/mini-production-ml-system
 
